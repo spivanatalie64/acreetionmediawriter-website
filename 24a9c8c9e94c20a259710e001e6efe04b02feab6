@@ -1,0 +1,4 @@
+why: second VM run showed 9 passed / 12 failed, every failure a 30s
+Playwright test timeout (and one flaky retry) — TCG is ~20x slower than
+native. Timeouts are read from env so only the VM runner scales them; CI and
+dev runs keep 30s/5s. Verified locally after the change: 22 passed.
