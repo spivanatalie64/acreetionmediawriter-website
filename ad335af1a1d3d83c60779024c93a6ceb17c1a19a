@@ -1,0 +1,9 @@
+why: the site should live on Cloudflare Pages, not on a nginx vhost on the
+US server. Repo root is the site (no build step), so pages_build_output_dir
+points there and the workflow deploys the same bytes the vhost served.
+_headers carries the security headers the nginx vhost had plus cache rules;
+_redirects makes /index.html canonical to /. Deploy needs repo secrets
+CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID — the credentials in ~/.bashrc
+do not work for the Pages API (global key 9103, workers token has no Pages
+scope), so project creation + custom domain binding are still pending on a
+valid token or a dashboard connection.
