@@ -1,0 +1,10 @@
+why: the site had no automated verification — every check so far was a one-off
+curl or headless run, so a broken link or layout could ship unnoticed. The
+suite runs on PRs and on push to main, and deploy waits for it (needs: test).
+Tests cover console/network errors, sections, anchors, local assets, all 9
+download assets (200 after redirects, version-pinned), the hero version vs the
+latest GitHub release, desktop/mobile layout and menu toggle, overflow, 404,
+robots/sitemap, SEO metadata, image alt, and the _headers/_redirects rules.
+Verified locally: 22 passed; mutation check (breaking one download URL) fails
+the download test as expected. Deploy staging keeps tests/node_modules/package
+files off the CDN.
