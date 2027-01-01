@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AcreetionOS Media Writer">
+  <!-- why: the favicon is the app's job in one glyph — a USB stick being written —
+       drawn in the AcreetionOS palette so it reads the same on dark tabs as the rest
+       of the acreetionos.org sites. -->
+  <rect width="64" height="64" rx="12" fill="#121212"/>
+  <rect x="24" y="8" width="16" height="10" rx="2" fill="#b2b2b2"/>
+  <rect x="27" y="16" width="3" height="5" fill="#121212"/>
+  <rect x="34" y="16" width="3" height="5" fill="#121212"/>
+  <rect x="20" y="21" width="24" height="35" rx="4" fill="#1a1a1a" stroke="#2ecc71" stroke-width="2.5"/>
+  <path d="M32 28v18M32 46l-7-7M32 46l7-7" fill="none" stroke="#2ecc71" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
