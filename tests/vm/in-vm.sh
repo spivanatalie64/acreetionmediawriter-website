@@ -30,6 +30,13 @@ echo "[in-vm] network ready"
 SITE="${AMW_VM_SITE:-/tmp/site}"
 cd "${SITE}" || exit 1
 
+# why: without /dev/kvm the whole VM is TCG — ~20x slower than native — so the
+# default 30s test / 5s expect timeouts trip on page loads alone. Same tests,
+# just more headroom.
+export PLAYWRIGHT_TEST_TIMEOUT="${PLAYWRIGHT_TEST_TIMEOUT:-300000}"
+export PLAYWRIGHT_EXPECT_TIMEOUT="${PLAYWRIGHT_EXPECT_TIMEOUT:-120000}"
+echo "[in-vm] timeouts: test=${PLAYWRIGHT_TEST_TIMEOUT}ms expect=${PLAYWRIGHT_EXPECT_TIMEOUT}ms"
+
 echo "[in-vm] npm ci"
 npm ci --no-audit --no-fund || exit 1
 
