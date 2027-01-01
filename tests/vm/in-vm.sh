@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs inside the QEMU test VM (started by tests/vm/run-vm-tests.sh).
-# The repo is mounted at /mnt/site over 9p; this copies it to /tmp, installs
-# the test deps and runs the same Playwright suite as CI.
+# cloud-init has already extracted the repo to /tmp/site; this installs the
+# test deps and runs the same Playwright suite as CI.
 #
 # why: the guest uses the distro's chromium (baked into the tools image) so
 # no browser download is needed at test time — PLAYWRIGHT_CHROMIUM_EXECUTABLE
@@ -27,15 +27,8 @@ for i in $(seq 1 60); do
 done
 echo "[in-vm] network ready"
 
-SITE=/mnt/site
-WORK=/tmp/amw-site
-rm -rf "${WORK}"
-mkdir -p "${WORK}"
-# why: copy instead of running in the 9p mount — test-results/ and the report
-# are written during the run and should not dirty the host checkout.
-tar -C "${SITE}" --exclude=./node_modules --exclude=./.git --exclude=./test-results \
-    --exclude=./playwright-report --exclude=./vm-test-out -cf - . | tar -C "${WORK}" -xf -
-cd "${WORK}"
+SITE="${AMW_VM_SITE:-/tmp/site}"
+cd "${SITE}" || exit 1
 
 echo "[in-vm] npm ci"
 npm ci --no-audit --no-fund || exit 1
@@ -44,10 +37,4 @@ echo "[in-vm] npx playwright test"
 CI=1 ./node_modules/.bin/playwright test
 rc=$?
 echo "[in-vm] playwright exit code: ${rc}"
-
-# why: leave the HTML report where the host can read it (the 9p mount).
-if [ -d "${WORK}/playwright-report" ]; then
-    mkdir -p "${SITE}/vm-test-out"
-    cp -rf "${WORK}/playwright-report/." "${SITE}/vm-test-out/"
-fi
 exit "${rc}"
