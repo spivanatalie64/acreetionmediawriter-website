@@ -19,6 +19,37 @@ Download links point at the release assets of **v5.4.1**. When a new release is 
 version in `index.html` (the download table, the mobile cards, and the install examples) and
 verify the asset names match the new release.
 
+## Tests
+
+Playwright suite in `tests/site.spec.js`, run in CI on every pull request and on push to `main`
+(`.github/workflows/deploy-pages.yml`). The deploy job needs the test job to pass.
+
+```bash
+npm ci
+npx playwright install chromium        # once per machine
+npx playwright test
+```
+
+On a machine with a system Chromium (no downloaded browser), point at it instead:
+
+```bash
+PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npx playwright test
+```
+
+The suite serves the repo root with `python3 -m http.server` (see `playwright.config.js`) and runs
+both a `desktop` (1280×900) and `mobile` (Pixel 7) project. It checks:
+
+- home page loads with zero console errors and zero failed requests
+- every main section exists and every in-page anchor resolves
+- every local link/asset responds 200
+- all 9 download links point at the version shown in the hero and each asset URL responds 200
+- the hero version matches the latest GitHub release (fails when a new release needs the links bumped)
+- desktop vs mobile layout (nav/hamburger, download table vs mobile cards, mobile menu toggle)
+- no horizontal overflow, 404 page, robots/sitemap, SEO meta + JSON-LD, image alt text, `_headers` / `_redirects`
+
+The external-link check only hits the 9 release asset URLs, not every outbound link, so the suite
+doesn't go red because some third-party site is down.
+
 ## Deploy — Cloudflare Pages
 
 Hosted on Cloudflare Pages (project `acreetionmediawriter`, custom domain

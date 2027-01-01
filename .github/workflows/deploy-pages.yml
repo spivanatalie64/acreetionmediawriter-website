@@ -1,8 +1,10 @@
-name: Deploy to Cloudflare Pages
+name: Test and deploy to Cloudflare Pages
 
-# why: Cloudflare Pages is the hosting target for this site (see issue #3).
-# Every push to main deploys the repo root as-is; no build step, no server vhost.
+# why: every change is verified by the Playwright suite first, and only then
+# deployed. On pull requests the test job runs and deploy is skipped; on push
+# to main (and manual dispatch) deploy waits for the tests to pass.
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -11,14 +13,56 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npx playwright test
+        env:
+          # why: raises the GitHub API rate limit for the "latest release"
+          # check from 60/hr per IP to 1000/hr on the Actions token.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # why: only the static site files are deployed. The repo root also holds
+      # tests, package.json and (after npm ci) node_modules — none of that
+      # belongs on the CDN.
+      - name: Stage static site files
+        run: |
+          mkdir -p dist
+          cp -f index.html 404.html style.css robots.txt sitemap.xml _headers _redirects LICENSE README.md dist/
+          cp -rf assets dist/
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=acreetionmediawriter --branch=main
+          command: pages deploy dist --project-name=acreetionmediawriter --branch=main
