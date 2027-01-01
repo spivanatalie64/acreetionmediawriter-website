@@ -1,0 +1,10 @@
+why: the project had no website at all even though DNS already pointed the
+subdomain at the US server. Built as a zero-dependency static site in the
+AcreetionOS palette so it matches the rest of acreetionos.org, with download
+links pinned to the verified v5.4.1 release assets (all checked 200 before
+commit). New repo because the app repo is a fork of Fedora Media Writer and
+has issues disabled, so the site needs its own issue trail.
+
+Approach: plain HTML/CSS, no CDN, no analytics; mobile downloads render as
+cards instead of a sideways-scrolling table. Deploy is an nginx vhost on the
+US server under /var/www/acreetionmediawriter.acreetionos.org.
