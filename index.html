@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcreetionOS Media Writer — Write AcreetionOS Images to Portable Media</title>
+  <meta name="description" content="AcreetionOS Media Writer writes AcreetionOS images to USB drives — downloads the image, writes it dd-style, verifies the write, and can restore the drive afterwards. Linux, Windows, and macOS.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acreetionmediawriter.acreetionos.org/">
+  <meta property="og:title" content="AcreetionOS Media Writer">
+  <meta property="og:description" content="Write AcreetionOS images to USB drives. Linux, Windows, and macOS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://acreetionmediawriter.acreetionos.org/">
+  <meta property="og:site_name" content="AcreetionOS">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AcreetionOS Media Writer",
+    "operatingSystem": "Linux, Windows, macOS",
+    "applicationCategory": "UtilityApplication",
+    "description": "Write AcreetionOS images to USB flash drives, verify the write, and restore the drive afterwards.",
+    "url": "https://acreetionmediawriter.acreetionos.org/",
+    "downloadUrl": "https://github.com/spivanatalie64/AcreetionMediaWriter/releases/latest",
+    "softwareVersion": "5.4.1",
+    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "isBasedOn": "https://github.com/FedoraQt/MediaWriter"
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="page-header">
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <img src="assets/img/favicon.svg" alt="" width="30" height="30">
+        Acreetion<b>MediaWriter</b>
+      </a>
+      <button id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#install">Install</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/spivanatalie64/AcreetionMediaWriter" class="nav-cta" rel="noopener">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>AcreetionOS <span>Media Writer</span></h1>
+      <p class="subtitle">Write AcreetionOS images to USB flash drives. It downloads the image, writes it dd-style, verifies the write, and can restore the drive when you're done.</p>
+      <div class="hero-meta">
+        <span>Linux</span>
+        <span>Windows</span>
+        <span>macOS</span>
+        <span>GPLv2+</span>
+        <span>v5.4.1</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-lg" href="#downloads">Download</a>
+        <a class="btn btn-lg btn-outline" href="https://github.com/spivanatalie64/AcreetionMediaWriter" rel="noopener">Source on GitHub</a>
+      </div>
+      <div class="hero-shot">
+        <img src="assets/screenshots/linux_main.png" alt="AcreetionOS Media Writer main window on Linux" width="772" height="639">
+      </div>
+    </div>
+  </section>
+
+  <div class="page-wrapper">
+    <main id="main-content" class="content-feed">
+
+      <section class="content-box" id="features">
+        <div class="box-header">
+          <h2>What it does</h2>
+          <div class="box-sub">Direct device writes, verified end to end.</div>
+        </div>
+        <div class="box-body">
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h3><span class="dot"></span>Writes dd-style</h3>
+              <p>Writes the raw image straight to the device through direct device access — the same approach as <code>dd</code>, in a GUI.</p>
+            </div>
+            <div class="feature-card">
+              <h3><span class="dot"></span>Automatic downloads</h3>
+              <p>Fetches the AcreetionOS release from the project mirror so you don't have to hunt for a download link first.</p>
+            </div>
+            <div class="feature-card">
+              <h3><span class="dot"></span>Verifies the write</h3>
+              <p>Reads the whole drive back after writing and checks the ISO's integrated checksum to confirm the image landed correctly.</p>
+            </div>
+            <div class="feature-card">
+              <h3><span class="dot"></span>Checks the download</h3>
+              <p>Computes the SHA-256 of the downloaded ISO against the published hash before it ever touches the drive.</p>
+            </div>
+            <div class="feature-card">
+              <h3><span class="dot"></span>Restore when you're done</h3>
+              <p>Writing overwrites the partition layout, so the app can restore a drive back to a standard single-partition layout.</p>
+            </div>
+            <div class="feature-card">
+              <h3><span class="dot"></span>No telemetry</h3>
+              <p>No analytics, no tracking. The only thing it sends is a descriptive User-Agent on downloads — and that can be turned off.</p>
+            </div>
+          </div>
+          <div class="note">
+            AcreetionOS Media Writer is a fork of <a href="https://github.com/FedoraQt/MediaWriter" rel="noopener">Fedora Media Writer</a> by the Fedora Project. We are grateful for their original work and continue to build upon it under the terms of the GPLv2+ license.
+          </div>
+        </div>
+      </section>
+
+      <section class="content-box" id="downloads">
+        <div class="box-header">
+          <h2>Downloads</h2>
+          <div class="box-sub">Latest release: v5.4.1 — every platform package is built by CI from source.</div>
+        </div>
+        <div class="box-body">
+          <div class="table-wrap">
+            <table class="dl-table">
+              <thead>
+                <tr><th>Platform</th><th>Format</th><th>Download</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="platform">Linux (any)</td>
+                  <td class="fmt">.AppImage</td>
+                  <td><a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-linux-x86_64-v5.4.1.AppImage">AcreetionOSMediaWriter-linux-x86_64-v5.4.1.AppImage</a></td>
+                </tr>
+                <tr>
+                  <td class="platform">Debian / Ubuntu</td>
+                  <td class="fmt">.deb</td>
+                  <td><a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-linux-x86_64-v5.4.1.deb">AcreetionOSMediaWriter-linux-x86_64-v5.4.1.deb</a></td>
+                </tr>
+                <tr>
+                  <td class="platform">Fedora / RHEL</td>
+                  <td class="fmt">.rpm</td>
+                  <td><a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-linux-x86_64-v5.4.1.rpm">AcreetionOSMediaWriter-linux-x86_64-v5.4.1.rpm</a></td>
+                </tr>
+                <tr>
+                  <td class="platform">Arch Linux</td>
+                  <td class="fmt">.pkg.tar.zst</td>
+                  <td><a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-linux-x86_64-v5.4.1.pkg.tar.zst">AcreetionOSMediaWriter-linux-x86_64-v5.4.1.pkg.tar.zst</a></td>
+                </tr>
+                <tr>
+                  <td class="platform">Linux (Flatpak)</td>
+                  <td class="fmt">.flatpak</td>
+                  <td><a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/org.acreetionos.MediaWriter.flatpak">org.acreetionos.MediaWriter.flatpak</a></td>
+                </tr>
+                <tr>
+                  <td class="platform">macOS (Intel)</td>
+                  <td class="fmt">.dmg</td>
+                  <td><a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-macos-v5.4.1.dmg">AcreetionOSMediaWriter-macos-v5.4.1.dmg</a></td>
+                </tr>
+                <tr>
+                  <td class="platform">macOS (Apple Silicon)</td>
+                  <td class="fmt">.dmg</td>
+                  <td><a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-macos-arm64-v5.4.1.dmg">AcreetionOSMediaWriter-macos-arm64-v5.4.1.dmg</a></td>
+                </tr>
+                <tr>
+                  <td class="platform">Windows (installer)</td>
+                  <td class="fmt">.exe</td>
+                  <td><a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-win64-v5.4.1.exe">AcreetionOSMediaWriter-win64-v5.4.1.exe</a></td>
+                </tr>
+                <tr>
+                  <td class="platform">Windows (portable)</td>
+                  <td class="fmt">.zip</td>
+                  <td><a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-win64-portable-v5.4.1.zip">AcreetionOSMediaWriter-win64-portable-v5.4.1.zip</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dl-mobile">
+            <div class="dl-card"><div><div class="name">Linux (any)</div><div class="meta">.AppImage</div></div><a class="btn btn-sm" href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-linux-x86_64-v5.4.1.AppImage">Download</a></div>
+            <div class="dl-card"><div><div class="name">Debian / Ubuntu</div><div class="meta">.deb</div></div><a class="btn btn-sm" href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-linux-x86_64-v5.4.1.deb">Download</a></div>
+            <div class="dl-card"><div><div class="name">Fedora / RHEL</div><div class="meta">.rpm</div></div><a class="btn btn-sm" href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-linux-x86_64-v5.4.1.rpm">Download</a></div>
+            <div class="dl-card"><div><div class="name">Arch Linux</div><div class="meta">.pkg.tar.zst</div></div><a class="btn btn-sm" href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-linux-x86_64-v5.4.1.pkg.tar.zst">Download</a></div>
+            <div class="dl-card"><div><div class="name">Linux (Flatpak)</div><div class="meta">.flatpak</div></div><a class="btn btn-sm" href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/org.acreetionos.MediaWriter.flatpak">Download</a></div>
+            <div class="dl-card"><div><div class="name">macOS (Intel)</div><div class="meta">.dmg</div></div><a class="btn btn-sm" href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-macos-v5.4.1.dmg">Download</a></div>
+            <div class="dl-card"><div><div class="name">macOS (Apple Silicon)</div><div class="meta">.dmg</div></div><a class="btn btn-sm" href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-macos-arm64-v5.4.1.dmg">Download</a></div>
+            <div class="dl-card"><div><div class="name">Windows (installer)</div><div class="meta">.exe</div></div><a class="btn btn-sm" href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-win64-v5.4.1.exe">Download</a></div>
+            <div class="dl-card"><div><div class="name">Windows (portable)</div><div class="meta">.zip</div></div><a class="btn btn-sm" href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases/download/v5.4.1/AcreetionOSMediaWriter-win64-portable-v5.4.1.zip">Download</a></div>
+          </div>
+
+          <p style="margin-top:16px">
+            Older releases and checksums are on the <a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases" rel="noopener">GitHub Releases page</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-box" id="install">
+        <div class="box-header">
+          <h2>Install</h2>
+          <div class="box-sub">AUR, Flatpak, or the package for your distribution.</div>
+        </div>
+        <div class="box-body">
+          <h3>Arch Linux (AUR)</h3>
+          <p>Builds from source, or grabs the pre-built binary from the GitHub releases:</p>
+          <pre><code>paru -S acreetionos-mediawriter
+# or the pre-built binary, no compilation
+paru -S acreetionos-mediawriter-bin</code></pre>
+          <p>The same packages exist as <code>acreetionos-mediawriter</code> and <code>acreetionos-mediawriter-bin</code> on the AUR (<a href="https://aur.archlinux.org/packages/acreetionos-mediawriter" rel="noopener">source</a> / <a href="https://aur.archlinux.org/packages/acreetionos-mediawriter-bin" rel="noopener">binary</a>). Manual build:</p>
+          <pre><code>git clone https://aur.archlinux.org/acreetionos-mediawriter.git
+cd acreetionos-mediawriter
+makepkg -si</code></pre>
+
+          <h3>Flatpak</h3>
+          <p>A Flatpak bundle is attached to every GitHub release:</p>
+          <pre><code>flatpak install --user ./org.acreetionos.MediaWriter.flatpak</code></pre>
+          <p>It is also in the <a href="https://flatfree.acreetionos.org/" rel="noopener">FlatFree</a> repository.</p>
+
+          <h3>Debian / Ubuntu</h3>
+          <pre><code>sudo apt install ./AcreetionOSMediaWriter-linux-x86_64-v5.4.1.deb</code></pre>
+
+          <h3>Fedora / RHEL</h3>
+          <pre><code>sudo dnf install ./AcreetionOSMediaWriter-linux-x86_64-v5.4.1.rpm</code></pre>
+
+          <h3>AppImage</h3>
+          <pre><code>chmod +x AcreetionOSMediaWriter-linux-x86_64-v5.4.1.AppImage
+./AcreetionOSMediaWriter-linux-x86_64-v5.4.1.AppImage</code></pre>
+
+          <h3>Building from source</h3>
+          <p>Standard Qt CMake build (CMake 3.17+, C++17, Qt 6.6+). Dependencies: <code>udisks2</code> or <code>storaged</code> and <code>xz-libs</code> on Linux, <code>xz-libs</code> on Windows and macOS.</p>
+          <pre><code>git clone https://github.com/spivanatalie64/AcreetionMediaWriter.git
+cd AcreetionMediaWriter
+cmake -B build
+cmake --build build</code></pre>
+          <p>Platform notes: <a href="https://github.com/spivanatalie64/AcreetionMediaWriter/blob/main/WINDOWS.md" rel="noopener">WINDOWS.md</a> · <a href="https://github.com/spivanatalie64/AcreetionMediaWriter/blob/main/MAC.md" rel="noopener">MAC.md</a></p>
+        </div>
+      </section>
+
+      <section class="content-box" id="screenshots">
+        <div class="box-header">
+          <h2>Screenshots</h2>
+          <div class="box-sub">The same app on all three platforms.</div>
+        </div>
+        <div class="box-body">
+          <div class="shot-grid">
+            <figure class="shot">
+              <img src="assets/screenshots/linux_main.png" alt="AcreetionOS Media Writer main window on Linux" width="772" height="639" loading="lazy">
+              <figcaption>Linux — main window</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/screenshots/linux_select_release.png" alt="Selecting an AcreetionOS release to download" width="772" height="639" loading="lazy">
+              <figcaption>Linux — release selection</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/screenshots/windows_main.png" alt="AcreetionOS Media Writer main window on Windows" width="766" height="630" loading="lazy">
+              <figcaption>Windows — main window</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/screenshots/mac_main.png" alt="AcreetionOS Media Writer main window on macOS" width="701" height="571" loading="lazy">
+              <figcaption>macOS — main window</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-box" id="privacy">
+        <div class="box-header">
+          <h2>Privacy &amp; Security</h2>
+          <div class="box-sub">No telemetry — only a descriptive User-Agent, and you can turn it off.</div>
+        </div>
+        <div class="box-body">
+          <p>AcreetionOS Media Writer uses a custom User-Agent header so the project has a clear statistic of how prevalent each download method is:</p>
+          <pre><code>AcreetionOSMediaWriter/$VERSION ($OS $OSVERSION; $BUILDARCH; $LOCALE; $DETAILS)</code></pre>
+          <p>You can disable this with <code>mediawriter --no-user-agent</code>, which makes it use the Qt default User-Agent string (likely <code>Mozilla/5.0</code>).</p>
+
+          <h3>Checksums</h3>
+          <p>Two separate checksum validations run during a download and write:</p>
+          <ul>
+            <li><strong>SHA-256 of the download</strong> — computed on the downloaded ISO and checked against the published release metadata to catch a counterfeit image.</li>
+            <li><strong>Integrated MD5 of the ISO</strong> — verified right after the download and again after the image is written to the drive, to confirm it landed correctly.</li>
+          </ul>
+          <p>Details: <a href="https://github.com/spivanatalie64/AcreetionMediaWriter/blob/main/CRYPTOGRAPHY.md" rel="noopener">CRYPTOGRAPHY.md</a> · <a href="https://github.com/spivanatalie64/AcreetionMediaWriter/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a></p>
+        </div>
+      </section>
+
+      <section class="content-box" id="troubleshooting">
+        <div class="box-header">
+          <h2>Troubleshooting</h2>
+          <div class="box-sub">If something goes wrong, the log is the first place to look.</div>
+        </div>
+        <div class="box-body">
+          <p>Open an issue on <a href="https://github.com/spivanatalie64/AcreetionMediaWriter/issues" rel="noopener">GitHub</a> and attach <code>AcreetionOSMediaWriter.log</code> from your Documents folder (<code>$HOME/Documents</code> on Linux and macOS, <code>%USERPROFILE%\Documents</code> on Windows). It contains a log of all events during the session.</p>
+
+          <h3>My flash drive stopped working after writing</h3>
+          <p>The app writes the image sequentially and then reads the whole drive back to verify it — from the hardware's perspective this is just a large raw file copy. Flash memory has a limited number of write cycles, but a single write-and-verify pass uses a tiny fraction of that budget.</p>
+          <p>Most drives that go missing after a write are in an inconsistent state rather than dead:</p>
+          <ul>
+            <li><strong>Inconsistent partition layout</strong> — if the write was interrupted, use Media Writer's <strong>Restore</strong> feature, or <em>Disk Management</em> on Windows / <code>fdisk</code> or <code>gparted</code> on Linux to reformat it manually.</li>
+            <li><strong>Low-quality hardware</strong> — very cheap drives can't sustain the heat of continuous high-speed writing and immediate read-back verification.</li>
+            <li><strong>Already near end of life</strong> — flash memory can fail suddenly; the drive would likely have failed on any large copy.</li>
+          </ul>
+          <p>If the drive shows up read-only or with no media, the controller has most likely detected an internal failure and the drive needs replacing. The <a href="https://github.com/pbatard/rufus/wiki/FAQ" rel="noopener">Rufus FAQ</a> covers how flash drives fail in much greater detail.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="https://github.com/spivanatalie64/AcreetionMediaWriter" rel="noopener">GitHub</a>
+        <a href="https://github.com/spivanatalie64/AcreetionMediaWriter/releases" rel="noopener">Releases</a>
+        <a href="https://github.com/spivanatalie64/AcreetionMediaWriter/issues" rel="noopener">Issues</a>
+        <a href="https://acreetionos.org/" rel="noopener">AcreetionOS</a>
+        <a href="https://flatfree.acreetionos.org/" rel="noopener">FlatFree</a>
+        <a href="https://iso.acreetionos.org/acreetion/" rel="noopener">ISO Mirror</a>
+      </div>
+      <div class="footer-note">
+        <p>AcreetionOS Media Writer is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version.</p>
+        <p>Fork of <a href="https://github.com/FedoraQt/MediaWriter" rel="noopener">Fedora Media Writer</a> by the Fedora Project. Not affiliated with or endorsed by Fedora or Red Hat.</p>
+        <p>&copy; AcreetionOS contributors · <a href="https://github.com/spivanatalie64/acreetionmediawriter-website" rel="noopener">Site source</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // why: mobile nav is a single toggle; aria-expanded keeps it usable with a
+    // screen reader. Close on link click so the menu doesn't hover over content.
+    (function () {
+      var btn = document.getElementById('hamburger');
+      var nav = document.getElementById('mainNav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
