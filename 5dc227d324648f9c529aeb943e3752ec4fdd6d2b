@@ -1,0 +1,7 @@
+why: first real VM run failed at mount with unknown filesystem type
+'9p' — the Debian 13 cloud kernel does not carry the 9p modules. Embedding the
+repo tarball in the cloud-init user-data needs no shared mount and no host
+privileges; cloud-init decodes encoding: b64 into /tmp/site.tar.gz, runcmd
+extracts and runs tests/vm/in-vm.sh. Report copy removed because the guest no
+longer has a writable share back to the host — the list reporter output is on
+the serial console instead.
