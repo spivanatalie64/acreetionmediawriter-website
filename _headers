@@ -1,0 +1,17 @@
+# Cloudflare Pages response headers (the nginx vhost on the US server set these
+# before; on Pages this file is the only place they come from).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# why: screenshots/favicon never change without a filename change worth a new
+# commit, so let the edge hold them for a day instead of revalidating each hit.
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# why: HTML should always revalidate so a merged change shows up immediately.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

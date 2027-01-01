@@ -1,0 +1,8 @@
+{
+  // why: no build step — the repo root *is* the site. pages_build_output_dir
+  // lets `wrangler pages deploy .` and the GitHub Actions workflow deploy the
+  // same thing the nginx vhost served, with no copy/transform step.
+  "name": "acreetionmediawriter",
+  "compatibility_date": "2027-01-01",
+  "pages_build_output_dir": "."
+}

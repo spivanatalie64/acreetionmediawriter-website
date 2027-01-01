@@ -19,7 +19,19 @@ Download links point at the release assets of **v5.4.1**. When a new release is 
 version in `index.html` (the download table, the mobile cards, and the install examples) and
 verify the asset names match the new release.
 
-## Deploy
+## Deploy — Cloudflare Pages
 
-Served by nginx on the US server from `/var/www/acreetionmediawriter.acreetionos.org`,
-vhost `/etc/nginx/sites-enabled/acreetionmediawriter.acreetionos.org`.
+Hosted on Cloudflare Pages (project `acreetionmediawriter`, custom domain
+`acreetionmediawriter.acreetionos.org`).
+
+- `wrangler.jsonc` sets `pages_build_output_dir` to the repo root — no build step.
+- `_headers` carries the security and cache headers; `_redirects` handles `/index.html`.
+- Every push to `main` deploys through `.github/workflows/deploy-pages.yml`
+  (`cloudflare/wrangler-action`). It needs the repo secrets `CLOUDFLARE_API_TOKEN`
+  (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`.
+
+Manual deploy from a checkout with wrangler logged in:
+
+```bash
+wrangler pages deploy . --project-name=acreetionmediawriter --branch=main
+```
