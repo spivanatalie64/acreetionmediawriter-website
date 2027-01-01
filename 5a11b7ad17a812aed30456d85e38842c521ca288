@@ -1,0 +1,7 @@
+why: the suite ran only on GitHub Actions. A second run in a real VM on the
+VPS (separate machine/kernel/browser/network path) catches what a GH runner
+can't. ssh-us has no /dev/kvm (nested virt off), so QEMU falls back to TCG —
+slow, but a genuine VM. Repo goes in over 9p (read-write), the guest copies
+it to /tmp so test output doesn't dirty the host checkout. Distro chromium is
+used via PLAYWRIGHT_CHROMIUM_EXECUTABLE so no browser download is needed.
+One-time bake installs nodejs/npm/chromium/python3 into the tools image.
