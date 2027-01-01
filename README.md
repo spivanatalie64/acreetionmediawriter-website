@@ -63,12 +63,11 @@ tests/vm/run-vm-tests.sh --rebuild-tools   # rebuild the baked tools image
 - First run downloads the Debian 13 cloud image and bakes a tools image (nodejs, npm, chromium,
   python3) into `${AMW_VM_CACHE:-~/.cache/amw-vm}/amw-vm-tools.qcow2`. Later runs boot a throw-away
   overlay of that image.
-- The repo is mounted into the guest over 9p at `/mnt/site`; `tests/vm/in-vm.sh` copies it to
-  `/tmp`, runs `npm ci` and `npx playwright test` with the distro's chromium
+- The repo is packed into the cloud-init user-data (base64 tarball), extracted to `/tmp/site` in
+  the guest; `tests/vm/in-vm.sh` runs `npm ci` and `npx playwright test` with the distro's chromium
   (`PLAYWRIGHT_CHROMIUM_EXECUTABLE`). The guest's exit code comes back over the serial console.
 - ssh-us has no `/dev/kvm` (nested virt off), so QEMU runs in TCG — much slower than KVM. The
   script uses KVM automatically on hosts that have it.
-- The HTML report is copied to `vm-test-out/` on the host.
 - Env: `AMW_VM_CACHE`, `AMW_VM_TIMEOUT` (test run, default 2700s), `AMW_VM_BAKE_TIMEOUT` (default
   7200s), `AMW_VM_MEM`, `AMW_VM_CPUS`.
 

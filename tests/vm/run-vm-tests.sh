@@ -2,9 +2,13 @@
 # Runs the MediaWriter site Playwright suite inside a real QEMU VM — a separate
 # machine, kernel and browser from the GitHub runner (issue #7).
 #
-# The repo is mounted into the guest over 9p; the guest copies it to /tmp,
-# installs deps and runs tests/vm/in-vm.sh. Its exit code comes back over the
-# serial console and is this script's exit code.
+# The repo is packed into the cloud-init user-data (base64 tarball), the guest
+# extracts it to /tmp/site, installs deps and runs tests/vm/in-vm.sh. Its exit
+# code comes back over the serial console and is this script's exit code.
+#
+# why the tarball in cloud-init instead of a 9p mount: the Debian cloud kernel
+# has no 9p module ("unknown filesystem type '9p'"), and this needs no host
+# privileges or shared-mount setup.
 #
 # Usage: tests/vm/run-vm-tests.sh [--rebuild-tools]
 # Env:   AMW_VM_CACHE    image/working dir (default ~/.cache/amw-vm)
@@ -66,7 +70,6 @@ boot_vm() { # boot_vm <disk> <seed.iso> <serial.log>  — leaves QEMU_PID set
         -machine q35 "${ACCEL[@]}" -smp "${CPUS}" -m "${MEM}" \
         -drive "file=${disk},if=virtio,format=qcow2" \
         -drive "file=${seed},if=virtio,media=cdrom,format=raw" \
-        -virtfs "local,path=${REPO},mount_tag=site,security_model=none,id=site" \
         -display none -vga std \
         -serial "file:${log}" \
         -nic user,model=virtio-net-pci \
@@ -128,19 +131,37 @@ YAML
 fi
 
 # ── test run ────────────────────────────────────────────────────────────────
-OUT="${REPO}/vm-test-out"
-rm -rf "${OUT}"
-mkdir -p "${OUT}"
 OVERLAY="${CACHE}/run.qcow2"
 SERIAL="${CACHE}/run-serial.log"
 rm -f "${OVERLAY}"
 qemu-img create -f qcow2 -F qcow2 -b "${TOOLS_IMG}" "${OVERLAY}" >/dev/null
 
-cat > "${CACHE}/run-user-data.yaml" <<'YAML'
-#cloud-config
-runcmd:
-  - [ sh, -c, "mkdir -p /mnt/site; mount -t 9p -o trans=virtio,version=9p2000.L,msize=104857600 site /mnt/site && bash /mnt/site/tests/vm/in-vm.sh; rc=$?; echo AMW_VM_RESULT rc=$rc > /dev/ttyS0; sync; systemctl poweroff -f" ]
-YAML
+# why: the repo goes to the guest inside the cloud-init user-data. Excludes
+# node_modules (the guest runs npm ci itself) and test output.
+PAYLOAD="${CACHE}/run-site.tar.gz"
+tar -C "${REPO}" \
+    --exclude=./node_modules --exclude=./.git --exclude=./test-results \
+    --exclude=./playwright-report --exclude=./vm-test-out \
+    -czf "${PAYLOAD}" .
+
+# why: python builds the YAML so the long base64 line is emitted safely and
+# nothing in the archive can break the document structure.
+python3 - "${PAYLOAD}" "${CACHE}/run-user-data.yaml" <<'PY'
+import base64, sys
+payload, out = sys.argv[1], sys.argv[2]
+data = base64.b64encode(open(payload, 'rb').read()).decode()
+with open(out, 'w') as f:
+    f.write('#cloud-config\n')
+    f.write('write_files:\n')
+    # why: encoding: b64 tells cloud-init to base64-decode the content when
+    # writing the file, so /tmp/site.tar.gz lands as the real archive.
+    f.write('  - path: /tmp/site.tar.gz\n')
+    f.write("    permissions: '0644'\n")
+    f.write('    encoding: b64\n')
+    f.write('    content: ' + data + '\n')
+    f.write('runcmd:\n')
+    f.write('  - [ sh, -c, "mkdir -p /tmp/site && tar -xzf /tmp/site.tar.gz -C /tmp/site && bash /tmp/site/tests/vm/in-vm.sh; rc=$?; echo AMW_VM_RESULT rc=$rc > /dev/ttyS0; sync; systemctl poweroff -f" ]\n')
+PY
 seed_iso "${CACHE}/run-user-data.yaml" "${CACHE}/run-seed.iso"
 boot_vm "${OVERLAY}" "${CACHE}/run-seed.iso" "${SERIAL}"
 echo "[vm] booting, running suite in the VM (timeout ${TIMEOUT}s)…"
